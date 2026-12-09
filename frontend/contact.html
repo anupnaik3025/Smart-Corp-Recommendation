@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Smart Crop Advisor</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="app-navbar"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header">
+        <h1 data-i18n="contact_title">Contact & Farmer Support</h1>
+        <p data-i18n="contact_subtitle"></p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div id="contact-alert" class="alert hidden"></div>
+          <form id="contact-form" novalidate>
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label for="contact-name" data-i18n="contact_name">Your Name</label>
+              <input type="text" id="contact-name" required placeholder="Suresh Gowda">
+            </div>
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label for="contact-email" data-i18n="email_label">Email Address</label>
+              <input type="email" id="contact-email" required placeholder="farmer@example.com">
+            </div>
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label for="contact-subject" data-i18n="contact_subject">Subject</label>
+              <input type="text" id="contact-subject" required placeholder="Soil testing support">
+            </div>
+            <div class="form-group" style="margin-bottom: 1.25rem;">
+              <label for="contact-message" data-i18n="contact_message">Message</label>
+              <textarea id="contact-message" rows="5" required placeholder="Write your question or feedback..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="contact-submit-btn" data-i18n="contact_submit">Send Message</button>
+          </form>
+        </div>
+
+        <div class="card card-earth">
+          <h2 class="card-title" style="margin-bottom: 0.75rem;" data-i18n="contact_help_title">Agricultural Support Desk</h2>
+          <p style="font-size: 0.94rem; color: var(--slate-700); margin-bottom: 1.25rem;" data-i18n="contact_help_body"></p>
+          <div style="margin-bottom: 1.25rem;">
+            <strong data-i18n="contact_hours_label">Support Hours</strong>:
+            <div style="color: var(--slate-700);" data-i18n="contact_hours_value">Monday to Saturday, 9:00 AM - 6:00 PM IST</div>
+          </div>
+          <div class="alert alert-warning" style="margin-bottom: 0;">
+            <strong data-i18n="disclaimer_title">Important Agricultural Notice</strong>:
+            <span data-i18n="disclaimer_body"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

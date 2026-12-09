@@ -1,0 +1,13 @@
+flask
+flask-cors
+python-dotenv
+PyJWT
+Werkzeug
+mysql-connector-python
+scikit-learn
+pandas
+numpy
+joblib
+reportlab
+requests
+pytest

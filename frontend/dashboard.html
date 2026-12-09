@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard | Smart Crop Advisor</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header id="app-navbar"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header">
+        <h1 data-i18n="dashboard_title">Farmer Crop Dashboard</h1>
+        <p data-i18n="dashboard_subtitle"></p>
+      </div>
+
+      <div id="guest-banner" class="alert alert-warning hidden" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+        <span data-i18n="auth_banner_guest"></span>
+        <a href="login.html" class="btn btn-primary btn-sm" data-i18n="auth_banner_btn">Sign In Now</a>
+      </div>
+
+      <div id="dashboard-alert" class="alert hidden"></div>
+
+      <div class="dashboard-layout" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="form_title">Soil & Climate Input Form</h2>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="load-sample-btn" data-i18n="load_sample_btn">Load Illustrative Sample</button>
+              <button type="button" class="btn btn-outline btn-sm" id="reset-form-btn" data-i18n="reset_btn">Reset</button>
+            </div>
+          </div>
+
+          <form id="soil-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="input-N" data-i18n="nitrogen_label">Nitrogen (N)</label>
+                <input type="number" step="0.01" id="input-N" required placeholder="70">
+                <span class="input-hint" data-i18n="hint_n">Range: 0 - 200 kg/ha</span>
+                <span class="field-error" id="error-N"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="input-P" data-i18n="phosphorus_label">Phosphorus (P)</label>
+                <input type="number" step="0.01" id="input-P" required placeholder="55">
+                <span class="input-hint" data-i18n="hint_p">Range: 0 - 200 kg/ha</span>
+                <span class="field-error" id="error-P"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="input-K" data-i18n="potassium_label">Potassium (K)</label>
+                <input type="number" step="0.01" id="input-K" required placeholder="80">
+                <span class="input-hint" data-i18n="hint_k">Range: 0 - 250 kg/ha</span>
+                <span class="field-error" id="error-K"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="input-ph" data-i18n="ph_label">Soil pH</label>
+                <input type="number" step="0.01" id="input-ph" required placeholder="6.5">
+                <span class="input-hint" data-i18n="hint_ph">Range: 3.0 - 10.0</span>
+                <span class="field-error" id="error-ph"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="input-temperature" data-i18n="temperature_label">Temperature</label>
+                <input type="number" step="0.01" id="input-temperature" required placeholder="26">
+                <span class="input-hint" data-i18n="hint_temp">Range: 0 - 55 °C</span>
+                <span class="field-error" id="error-temperature"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="input-humidity" data-i18n="humidity_label">Humidity</label>
+                <input type="number" step="0.01" id="input-humidity" required placeholder="80">
+                <span class="input-hint" data-i18n="hint_humidity">Range: 5 - 100 %</span>
+                <span class="field-error" id="error-humidity"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="input-rainfall" data-i18n="rainfall_label">Rainfall</label>
+                <input type="number" step="0.01" id="input-rainfall" required placeholder="180">
+                <span class="input-hint" data-i18n="hint_rainfall">Range: 0 - 500 mm</span>
+                <span class="field-error" id="error-rainfall"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.75rem;" id="predict-submit-btn" data-i18n="predict_btn">Get Crop Recommendation</button>
+          </form>
+
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 1.5rem 0;">
+
+          <div class="card-earth" style="border-radius: 12px; padding: 1rem; border: 1px solid var(--earth-300);">
+            <div class="card-header" style="margin-bottom: 0.5rem;">
+              <strong style="color: var(--earth-900);" data-i18n="sample_title">Sample Soil & Crop Preview</strong>
+              <span class="badge badge-sample" data-i18n="sample_badge">Illustrative values only</span>
+            </div>
+            <p class="input-hint" style="margin-bottom: 0.65rem;" data-i18n="sample_note"></p>
+            <div style="font-size: 0.88rem; color: var(--slate-700);">
+              <span data-i18n="crop_label">Crop</span>: <strong data-i18n="crops.rice">Rice</strong> |
+              <span data-i18n="rainfall_label">Rainfall</span>: <strong>180 mm</strong> |
+              <span data-i18n="temperature_label">Temperature</span>: <strong>26°C</strong> |
+              <span data-i18n="ph_label">pH</span>: <strong>6.5</strong> |
+              N: <strong>70%</strong>, P: <strong>55%</strong>, K: <strong>80%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="result_card_title">Recommendation Result</h2>
+              <span class="badge badge-sample" id="result-source-badge" data-i18n="sample_badge">Illustrative values only</span>
+            </div>
+
+            <div class="alert alert-info" id="sample-mode-notice" style="font-size: 0.86rem;" data-i18n="sample_note"></div>
+
+            <div class="result-highlight">
+              <div class="input-hint" data-i18n="crop_label">Crop</div>
+              <div class="result-crop-name" id="result-crop-name">Rice</div>
+              <div>
+                <span data-i18n="confidence_label">Model Confidence</span>:
+                <strong id="result-confidence">--</strong>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <strong style="font-size: 0.94rem;" data-i18n="top3_title">Top 3 ML Predicted Crops</strong>
+              <button type="button" class="btn btn-outline btn-sm hidden" id="download-pdf-btn" data-i18n="download_pdf_btn">Download PDF Report</button>
+            </div>
+
+            <div class="top3-list" id="top3-list">
+              <div class="top3-item">
+                <div class="top3-header"><span>#1 Rice (Illustrative)</span><span>--</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="nutrient_bars_title">Soil Nutrient Profile</h2>
+            </div>
+            <div class="nutrient-bar-list">
+              <div class="nutrient-bar-row">
+                <div class="nutrient-bar-head">
+                  <span data-i18n="nitrogen_label">Nitrogen (N)</span>
+                  <span id="bar-n-val">70 kg/ha</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="bar-n-fill" style="width: 35%;"></div></div>
+              </div>
+              <div class="nutrient-bar-row">
+                <div class="nutrient-bar-head">
+                  <span data-i18n="phosphorus_label">Phosphorus (P)</span>
+                  <span id="bar-p-val">55 kg/ha</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="bar-p-fill" style="width: 28%;"></div></div>
+              </div>
+              <div class="nutrient-bar-row">
+                <div class="nutrient-bar-head">
+                  <span data-i18n="potassium_label">Potassium (K)</span>
+                  <span id="bar-k-val">80 kg/ha</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="bar-k-fill" style="width: 32%;"></div></div>
+              </div>
+              <div class="nutrient-bar-row">
+                <div class="nutrient-bar-head">
+                  <span data-i18n="ph_label">Soil pH</span>
+                  <span id="bar-ph-val">6.5</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="bar-ph-fill" style="width: 50%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="charts_inputs_title">Soil & Environmental Input Chart</h2>
+          </div>
+          <div class="chart-box">
+            <canvas id="inputs-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="charts_probs_title">Top 3 Crop Probabilities (%)</h2>
+          </div>
+          <div class="chart-box">
+            <canvas id="probs-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card hidden" id="crop-info-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="crop_info_title">Crop Profile & Suitability</h2>
+            <span class="badge badge-advisory" data-i18n="advisory_badge">General Agricultural Guidance</span>
+          </div>
+          <h3 id="advisory-crop-title" style="color: var(--green-900); margin-bottom: 0.5rem;"></h3>
+          <p id="advisory-desc" style="font-size: 0.94rem; color: var(--slate-700); margin-bottom: 0.75rem;"></p>
+          <div style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.92rem;">
+            <div><strong data-i18n="season_label">Growing Season</strong>: <span id="advisory-season"></span></div>
+            <div><strong data-i18n="duration_label">Estimated Duration</strong>: <span id="advisory-duration"></span></div>
+            <div><strong data-i18n="suitability_label">Soil Suitability</strong>: <span id="advisory-suitability"></span></div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="fertilizer-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="fertilizer_title">General Nutrient & Soil Guidance (Non-Dosage)</h2>
+            <span class="badge badge-advisory" data-i18n="advisory_badge">General Agricultural Guidance</span>
+          </div>
+          <div class="top3-list" id="fertilizer-observations"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="weather_title">Live Weather Forecast</h2>
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="apply-weather-btn" data-i18n="weather_apply_btn">Use Weather in Form</button>
+        </div>
+        <form id="weather-form" style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem;">
+          <input type="text" id="weather-city" style="flex: 1; min-width: 220px;" data-i18n-placeholder="weather_city_placeholder" placeholder="Enter city name">
+          <button type="submit" class="btn btn-primary" data-i18n="weather_btn">Check Weather</button>
+        </form>
+        <div id="weather-status" class="input-hint"></div>
+        <div id="weather-current-summary"></div>
+        <div class="weather-strip" id="weather-forecast-grid"></div>
+      </div>
+
+      <div class="alert alert-warning" style="margin-bottom: 0;">
+        <strong data-i18n="disclaimer_title">Important Agricultural Notice</strong>:
+        <span data-i18n="disclaimer_body"></span>
+      </div>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

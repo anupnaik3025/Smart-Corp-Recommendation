@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Recommendation Directory | Smart Crop Advisor</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="app-navbar"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap;">
+        <div>
+          <h1 data-i18n="recommend_page_title">Crop Recommendation & Crop Advisory Directory</h1>
+          <p data-i18n="recommend_page_subtitle"></p>
+        </div>
+        <a href="dashboard.html" class="btn btn-primary" data-i18n="hero_cta_start">Open Farmer Dashboard</a>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="form-grid">
+          <div class="form-group">
+            <input type="text" id="crop-search" data-i18n-placeholder="search_crops_placeholder" placeholder="Search crops by name or season...">
+          </div>
+          <div class="form-group">
+            <select id="crop-category-filter">
+              <option value="all" data-i18n="category_all">All Categories</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="crops-alert" class="alert alert-danger hidden"></div>
+      <div class="grid-3" id="crops-directory-grid" style="margin-bottom: 1.5rem;"></div>
+
+      <div class="alert alert-warning" style="margin-bottom: 0;">
+        <strong data-i18n="disclaimer_title">Important Agricultural Notice</strong>:
+        <span data-i18n="disclaimer_body"></span>
+      </div>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/recommend.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Analytics | Smart Crop Advisor</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header id="app-navbar"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header">
+        <h1 data-i18n="admin_title">Admin Analytics Dashboard</h1>
+        <p data-i18n="admin_subtitle"></p>
+      </div>
+
+      <div id="admin-denied-card" class="card hidden" style="text-align: center; padding: 2.5rem;">
+        <p style="margin-bottom: 1rem;" data-i18n="admin_denied"></p>
+        <a href="login.html" class="btn btn-primary" data-i18n="auth_banner_btn">Sign In Now</a>
+      </div>
+
+      <div id="admin-content" class="hidden">
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <div class="stat-card">
+            <div class="input-hint" data-i18n="admin_total_users">Total Registered Users</div>
+            <div class="stat-value" id="admin-total-users">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="input-hint" data-i18n="admin_total_recs">Total Recommendations</div>
+            <div class="stat-value" id="admin-total-recs">0</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="admin_top_crops_title">Most Recommended Crops</h2>
+            </div>
+            <div class="chart-box">
+              <canvas id="admin-crops-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="admin_top_crops_title">Most Recommended Crops</h2>
+            </div>
+            <div class="top3-list" id="admin-top-crops-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="admin_recent_title">Recent Recommendation Activity</h2>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="col_farmer">Farmer</th>
+                  <th data-i18n="col_location">Location</th>
+                  <th data-i18n="col_crop">ML Crop</th>
+                  <th data-i18n="col_confidence">Confidence</th>
+                  <th data-i18n="col_ph">pH</th>
+                  <th data-i18n="rainfall_label">Rainfall</th>
+                  <th data-i18n="col_date">Date</th>
+                </tr>
+              </thead>
+              <tbody id="admin-recent-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

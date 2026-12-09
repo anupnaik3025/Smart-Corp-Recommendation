@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendation History | Smart Crop Advisor</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="app-navbar"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header">
+        <h1 data-i18n="history_title">Recommendation History</h1>
+        <p data-i18n="history_subtitle"></p>
+      </div>
+
+      <div id="history-alert" class="alert hidden"></div>
+
+      <div id="history-auth-prompt" class="card hidden" style="text-align: center; padding: 2.5rem;">
+        <p style="margin-bottom: 1rem;" data-i18n="auth_banner_guest"></p>
+        <a href="login.html" class="btn btn-primary" data-i18n="auth_banner_btn">Sign In Now</a>
+      </div>
+
+      <div id="history-card" class="card hidden">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="history_title">Recommendation History</h2>
+          <input type="text" id="history-filter" style="max-width: 280px;" data-i18n-placeholder="search_history_placeholder" placeholder="Filter history by crop...">
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="col_date">Date</th>
+                <th data-i18n="col_crop">ML Predicted Crop</th>
+                <th data-i18n="col_confidence">Confidence</th>
+                <th data-i18n="col_npk">N / P / K</th>
+                <th data-i18n="col_climate">Temp / Hum / Rain</th>
+                <th data-i18n="col_ph">pH</th>
+                <th data-i18n="col_actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="history-empty" class="alert alert-info hidden" style="margin-top: 1rem; margin-bottom: 0;" data-i18n="empty_history"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title" data-i18n="result_card_title">Recommendation Result</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="detail-modal-close">✕</button>
+      </div>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

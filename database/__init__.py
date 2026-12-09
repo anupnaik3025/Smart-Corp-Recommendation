@@ -1,0 +1,33 @@
+from database.db import (
+    check_db_health,
+    count_user_recommendations,
+    create_user,
+    delete_recommendation,
+    get_admin_statistics,
+    get_connection,
+    get_recommendation_by_id,
+    get_user_by_email,
+    get_user_by_id,
+    get_user_recommendations,
+    init_db_pool,
+    save_contact_message,
+    save_recommendation,
+    update_user_language,
+)
+
+__all__ = [
+    "init_db_pool",
+    "get_connection",
+    "check_db_health",
+    "create_user",
+    "get_user_by_email",
+    "get_user_by_id",
+    "update_user_language",
+    "save_recommendation",
+    "get_user_recommendations",
+    "count_user_recommendations",
+    "get_recommendation_by_id",
+    "delete_recommendation",
+    "get_admin_statistics",
+    "save_contact_message",
+]

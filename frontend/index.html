@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Crop Advisor | Smart Crop Recommendation System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="app-navbar"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="hero">
+        <div>
+          <span class="badge badge-ml" data-i18n="hero_badge">Machine Learning Crop Advisory</span>
+          <h1 data-i18n="hero_title">Choose the Right Crop for Your Soil and Climate</h1>
+          <p data-i18n="hero_subtitle">Enter your soil nutrients (N, P, K), pH, temperature, humidity, and rainfall to receive Random Forest ML crop recommendations, general soil guidance, weather insights, and downloadable PDF reports.</p>
+          <div class="hero-actions">
+            <a href="dashboard.html" class="btn btn-primary" data-i18n="hero_cta_start">Open Farmer Dashboard</a>
+            <a href="recommend.html" class="btn btn-outline" data-i18n="hero_cta_crops">Explore 22 Crops</a>
+          </div>
+        </div>
+
+        <div class="sample-preview-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="sample_title">Sample Soil & Crop Preview</h2>
+            <span class="badge badge-sample" data-i18n="sample_badge">Illustrative values only</span>
+          </div>
+          <p class="input-hint" style="margin-bottom: 0.75rem;" data-i18n="sample_note">Values below are illustrative sample inputs only and not a live field diagnosis.</p>
+          <div class="result-highlight" style="margin-bottom: 0.9rem;">
+            <span class="badge badge-sample" data-i18n="sample_badge">Illustrative values only</span>
+            <div class="result-crop-name" data-i18n="crops.rice">Rice</div>
+          </div>
+          <div class="metric-chip-row">
+            <div class="metric-chip">
+              <span class="label" data-i18n="rainfall_label">Rainfall</span>
+              <span class="value">180 mm</span>
+            </div>
+            <div class="metric-chip">
+              <span class="label" data-i18n="temperature_label">Temperature</span>
+              <span class="value">26°C</span>
+            </div>
+            <div class="metric-chip">
+              <span class="label" data-i18n="ph_label">Soil pH</span>
+              <span class="value">6.5</span>
+            </div>
+          </div>
+          <div class="nutrient-bar-list">
+            <div class="nutrient-bar-row">
+              <div class="nutrient-bar-head">
+                <span data-i18n="nitrogen_label">Nitrogen (N)</span>
+                <span>70%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
+            </div>
+            <div class="nutrient-bar-row">
+              <div class="nutrient-bar-head">
+                <span data-i18n="phosphorus_label">Phosphorus (P)</span>
+                <span>55%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 55%;"></div></div>
+            </div>
+            <div class="nutrient-bar-row">
+              <div class="nutrient-bar-head">
+                <span data-i18n="potassium_label">Potassium (K)</span>
+                <span>80%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-bottom: 2rem;">
+        <div class="page-header">
+          <h2 data-i18n="how_title">How Smart Crop Advisor Works</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom: 0.5rem;" data-i18n="step1_title">1. Soil & Weather Input</h3>
+            <p style="font-size: 0.92rem; color: var(--slate-700);" data-i18n="step1_desc"></p>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom: 0.5rem;" data-i18n="step2_title">2. Random Forest ML Model</h3>
+            <p style="font-size: 0.92rem; color: var(--slate-700);" data-i18n="step2_desc"></p>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom: 0.5rem;" data-i18n="step3_title">3. Advisory & Weather</h3>
+            <p style="font-size: 0.92rem; color: var(--slate-700);" data-i18n="step3_desc"></p>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom: 0.5rem;" data-i18n="step4_title">4. MySQL History & PDF</h3>
+            <p style="font-size: 0.92rem; color: var(--slate-700);" data-i18n="step4_desc"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-earth">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="model_stats_title">Verified ML Model Performance</h2>
+          <span class="badge badge-ml">RandomForestClassifier</span>
+        </div>
+        <div class="grid-4">
+          <div class="stat-card">
+            <div class="input-hint" data-i18n="accuracy_label">Accuracy</div>
+            <div class="stat-value" id="metric-accuracy">--</div>
+          </div>
+          <div class="stat-card">
+            <div class="input-hint" data-i18n="precision_label">Precision</div>
+            <div class="stat-value" id="metric-precision">--</div>
+          </div>
+          <div class="stat-card">
+            <div class="input-hint" data-i18n="f1_label">F1-Score</div>
+            <div class="stat-value" id="metric-f1">--</div>
+          </div>
+          <div class="stat-card">
+            <div class="input-hint" data-i18n="classes_label">Crop Classes</div>
+            <div class="stat-value" id="metric-classes">22</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
