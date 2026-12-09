@@ -1,286 +1,98 @@
-# Smart Crop Recommendation System (`Smart Crop Advisor`)
+# Smart Crop Advisor (`Smart Crop Recommendation System`)
 
-**Smart Crop Advisor** is a full-stack machine learning web application built to help farmers choose suitable crops based on soil nutrients (`N`, `P`, `K`), soil `pH`, and local weather conditions (`temperature`, `humidity`, `rainfall`). It combines a Scikit-learn **Random Forest Classifier**, a **Python Flask** REST API backend, a **MySQL** relational database for user accounts and prediction history, and a responsive **HTML/CSS/JavaScript** agricultural dashboard featuring **Chart.js** visualizations, **ReportLab PDF** exports, live weather forecasts, **English & Kannada** language support, and an **Admin Analytics** panel.
+> **Helping farmers and agricultural learners choose suitable crops using soil nutrients, weather data, and Machine Learning.**
 
----
-
-## Table of Contents
-1. [Problem Statement & Solution](#problem-statement--solution)
-2. [Screenshots Gallery](#screenshots-gallery)
-3. [System Architecture & Data Flow](#system-architecture--data-flow)
-4. [Key Features](#key-features)
-5. [Machine Learning Model & Verified Metrics](#machine-learning-model--verified-metrics)
-6. [Input Validation & Supported Crops](#input-validation--supported-crops)
-7. [Database Schema (MySQL)](#database-schema-mysql)
-8. [Tech Stack](#tech-stack)
-9. [Project Folder Structure](#project-folder-structure)
-10. [Setup & Installation Guide](#setup--installation-guide)
-11. [Running the Application](#running-the-application)
-12. [REST API Reference](#rest-api-reference)
-13. [Sample Test Inputs](#sample-test-inputs)
-14. [Automated Testing](#automated-testing)
-15. [Agricultural & ML Disclaimer](#agricultural--ml-disclaimer)
+**Smart Crop Advisor** is a beginner-friendly, full-stack web application that analyzes your soil values (**Nitrogen**, **Phosphorus**, **Potassium**, **pH**) and local climate (**Temperature**, **Humidity**, **Rainfall**) to recommend the **Top 3 most suitable crops** with confidence scores. It also provides crop growing guides, non-dosage soil tips, live weather forecasts, downloadable PDF reports, a personal MySQL history log, an Admin Analytics page, and full **English / Kannada (`ಕನ್ನಡ`)** language support.
 
 ---
 
-## Problem Statement & Solution
+## At a Glance
 
-Farmers face changing soil fertility, seasonal temperature shifts, and variable rainfall, making crop selection challenging. **Smart Crop Advisor** accepts measurable soil and climate parameters, validates them against realistic agronomic limits, and uses a trained Random Forest Machine Learning pipeline (`99.55%` test accuracy across `22` crops) to output the **top 3 most suitable crops with probability scores**. Each prediction is explicitly labeled as an **ML prediction**, stored in **MySQL** history per user, and paired with separate general agricultural guidance, non-dosage nutrient observations, live weather forecasts, and downloadable PDF reports.
+| Feature | Summary |
+| :--- | :--- |
+| **Main Goal** | Recommend the best-fitting crops for given soil and weather conditions |
+| **Machine Learning Model** | Random Forest Classifier (`99.55%` test accuracy across `22` crops) |
+| **Supported Languages** | English (`EN`) and Kannada (`ಕನ್ನಡ`) |
+| **Frontend** | HTML5, CSS3, JavaScript, Chart.js (responsive on mobile, tablet, and desktop) |
+| **Backend & Database** | Python Flask REST APIs + MySQL 8.4 + ReportLab PDF reports |
+| **Live Weather** | OpenWeatherMap (via `.env` key) with automatic free Open-Meteo fallback |
 
 ---
 
-## Screenshots Gallery
+## How It Works (In 4 Simple Steps)
 
-### 1. Home Page & Illustrative Preview (Desktop)
-Shows the hero landing page, illustrative Rice sample preview (`Illustrative values only`), workflow overview, and live Random Forest performance metrics.
+1. **Enter Soil & Climate Details**: Type your soil nutrients (`N`, `P`, `K`), `pH`, `Temperature`, `Humidity`, and `Rainfall` (or load the illustrative sample).
+2. **ML Analysis**: The Flask API validates your numbers and sends them to a trained Scikit-learn **Random Forest** model (`2,200` historical crop records).
+3. **View Recommendations & Guidance**: See your **Top 3 ML Predicted Crops**, visual Chart.js graphs, live weather forecast, general crop information, and general soil care tips.
+4. **Save & Download Reports**: Every check is saved in your **MySQL History**, and you can download a formatted **PDF Report** with one click.
+
+---
+
+## Project Pictures (Visual Walkthrough)
+
+### Home Page & Sample Preview
+A clean welcome page explaining how the system works, along with an **Illustrative Sample** preview card (`Rice`, `180 mm` rainfall, `26°C`, `pH 6.5`) and live ML accuracy metrics.
 
 ![Home Page Desktop](docs/screenshots/01-home-desktop.png)
 
-### 2. Farmer Dashboard — Live ML Prediction & Top 3 Crops
-Soil & climate input form (`N`, `P`, `K`, `pH`, `Temperature`, `Humidity`, `Rainfall`) alongside the live **ML Prediction** result card (`Rice — 93.5%`), top 3 probability bars, and the **Download PDF Report** button.
+### Farmer Dashboard — Soil Form & Live ML Prediction
+Farmers enter their measurements on the left and immediately see the **ML Prediction** (`Rice — 93.5%` confidence), the **Top 3 Predicted Crops**, and a **Download PDF Report** button on the right.
 
 ![Dashboard Live ML Prediction](docs/screenshots/02-dashboard-prediction.png)
 
-### 3. Dashboard — Chart.js Visualizations & Non-Dosage Guidance
-Interactive **Chart.js** bar chart of entered soil/weather parameters, doughnut chart of the top 3 ML crop probabilities, **Crop Profile & Suitability**, and **General Nutrient & Soil Guidance (Non-Dosage)**.
+### Interactive Charts, Crop Profile & Soil Guidance
+Visual **Chart.js** graphs help compare soil inputs and prediction probabilities, while separate cards show the crop's growing season, duration, soil suitability, and general non-dosage nutrient observations.
 
-![Dashboard Charts and Guidance](docs/screenshots/03-dashboard-charts-guidance.png)
+| Charts & Nutrient Guidance | Live Weather Forecast |
+| :---: | :---: |
+| ![Dashboard Charts and Guidance](docs/screenshots/03-dashboard-charts-guidance.png) | ![Dashboard Weather Forecast](docs/screenshots/04-dashboard-weather.png) |
 
-### 4. Dashboard — Live Weather Forecast Integration
-Displays current temperature, humidity, rainfall, and multi-day forecasts (via OpenWeatherMap when `WEATHER_API_KEY` is configured in `.env`, or Open-Meteo fallback) with a one-click **Use Weather in Form** action.
+### Bilingual Interface (Kannada `ಕನ್ನಡ` & English) & 22-Crop Directory
+Users can switch the entire interface between **English** and **Kannada** at any time, or browse growing details for all `22` supported crops and load typical values directly into the Dashboard.
 
-![Dashboard Weather Forecast](docs/screenshots/04-dashboard-weather.png)
+| Kannada (`ಕನ್ನಡ`) Language View | 22-Crop Advisory Directory |
+| :---: | :---: |
+| ![Dashboard Kannada Translation](docs/screenshots/05-dashboard-kannada.png) | ![Crop Advisory Directory](docs/screenshots/06-crop-directory.png) |
 
-### 5. Bilingual Support — Kannada (`ಕನ್ನಡ`) & English (`EN`)
-All UI navigation, form labels, crop names, guidance statuses, and disclaimers translate dynamically using `frontend/translations/en.json` and `frontend/translations/kn.json`.
+### History, Admin Analytics, Support & Mobile View
+Logged-in farmers can review or delete past recommendations and re-download PDFs; administrators can monitor overall platform statistics; and the entire interface adapts cleanly to mobile screens.
 
-![Dashboard Kannada Translation](docs/screenshots/05-dashboard-kannada.png)
+| MySQL Recommendation History | Admin Analytics Dashboard |
+| :---: | :---: |
+| ![Recommendation History](docs/screenshots/07-history.png) | ![Admin Analytics Dashboard](docs/screenshots/08-admin-dashboard.png) |
 
-### 6. Crop Recommendation & Advisory Directory (22 Crops)
-Searchable, category-filtered directory covering all 22 supported crops with descriptions, growing seasons, estimated durations, soil suitability, dataset ranges, and a button to load typical values into the Dashboard.
-
-![Crop Advisory Directory](docs/screenshots/06-crop-directory.png)
-
-### 7. Recommendation History (MySQL Persistence)
-Displays saved user predictions from MySQL with crop filter, full details modal, PDF report download, and record deletion.
-
-![Recommendation History](docs/screenshots/07-history.png)
-
-### 8. Admin Analytics Dashboard
-Role-protected administrator view showing total registered users, total recommendations, Chart.js bar chart of most recommended crops, and recent activity logs across users.
-
-![Admin Analytics Dashboard](docs/screenshots/08-admin-dashboard.png)
-
-### 9. Contact & Farmer Support Page
-Validated farmer inquiry form saved to MySQL (`contact_messages`) alongside agricultural support hours and advisory notices.
-
-![Contact and Support](docs/screenshots/09-contact-support.png)
-
-### 10. Mobile Responsive Layout (`390x844`)
-Collapsible hamburger navigation drawer, single-column responsive cards, and zero horizontal overflow on mobile devices.
-
-![Mobile Responsive Layout](docs/screenshots/10-mobile-responsive.png)
+| Contact & Farmer Support | Mobile Responsive View (`390x844`) |
+| :---: | :---: |
+| ![Contact and Support](docs/screenshots/09-contact-support.png) | ![Mobile Responsive Layout](docs/screenshots/10-mobile-responsive.png) |
 
 ---
 
-## System Architecture & Data Flow
+## Understanding the Inputs
 
-```text
-+-----------------------------------------------------------------------------+
-|                        Frontend (HTML / CSS / JS)                           |
-|  - Pages: Home, Login/Register, Dashboard, Crop Directory, History,         |
-|           Admin, About Us, Contact Us                                       |
-|  - Chart.js Visualizations | EN/KN i18n JSON | Client-Side Range Checks     |
-+--------------------------------------+--------------------------------------+
-                                       | REST JSON + JWT Bearer Token (CORS)
-                                       v
-+-----------------------------------------------------------------------------+
-|                        Backend (Python Flask APIs)                          |
-|  - Blueprints: auth, recommend, crops, weather, reports, admin, contact     |
-|  - Input Range Validators | Werkzeug Password Hashing | PyJWT Auth          |
-|  - ReportLab PDF Generator | OpenWeatherMap / Open-Meteo Weather Client     |
-+--------------------+-------------------------------------+------------------+
-                     |                                     |
-                     v                                     v
-+------------------------------------+  +-------------------------------------+
-|     ML Engine (Scikit-learn)       |  |         Database (MySQL 8.4)        |
-| - Pipeline: SimpleImputer +        |  | - MySQLConnectionPool               |
-|   RandomForestClassifier (200 trees)|  | - 100% Parameterized Queries (%s)   |
-| - joblib artifacts + predict()     |  | - Tables: users, recommendations,   |
-| - Returns Top 3 crops + probs      |  |   contact_messages                  |
-+------------------------------------+  +-------------------------------------+
-```
+Not sure what each field means? Here is a simple guide to the 7 inputs and their allowed ranges:
 
-**Request Lifecycle (`/api/predict`)**:
-1. User enters soil & weather values on `dashboard.html` and submits with a valid JWT token.
-2. Flask validates inputs against realistic agricultural bounds (`backend/validators.py`).
-3. `ml/predict.py` loads the `joblib` pipeline and `LabelEncoder`, runs `predict_proba()`, and extracts the top 3 crops and probabilities.
-4. `database/db.py` persists the parameters, primary crop, confidence, and top 3 JSON into MySQL `recommendations` linked to `users.id`.
-5. `backend/crop_knowledge.py` attaches general crop info and non-dosage nutrient observations with the local agriculture officer disclaimer.
-6. Frontend renders the result card, nutrient bars, Chart.js charts, advisory cards, and enables PDF report generation.
+| Input Field | Plain Meaning | Unit | Allowed Range |
+| :--- | :--- | :---: | :---: |
+| **Nitrogen (`N`)** | Supports healthy green leaf and stem growth | `kg/ha` | `0` to `200` |
+| **Phosphorus (`P`)** | Helps strong root development and flowering | `kg/ha` | `0` to `200` |
+| **Potassium (`K`)** | Improves water balance, fruit/grain quality, and stress tolerance | `kg/ha` | `0` to `250` |
+| **Soil pH** | Measures how acidic (`< 7`) or alkaline (`> 7`) the soil is | `pH` | `3.0` to `10.0` |
+| **Temperature** | Average air temperature in your growing area | `°C` | `0` to `55` |
+| **Humidity** | Moisture level in the air | `%` | `5` to `100` |
+| **Rainfall** | Seasonal rainfall received in the region | `mm` | `0` to `500` |
+
+### Supported Crops (22 Classes)
+`Apple`, `Banana`, `Black Gram`, `Chickpea`, `Coconut`, `Coffee`, `Cotton`, `Grapes`, `Jute`, `Kidney Beans`, `Lentil`, `Maize`, `Mango`, `Moth Beans`, `Mung Bean`, `Muskmelon`, `Orange`, `Papaya`, `Pigeon Peas`, `Pomegranate`, `Rice`, and `Watermelon`.
 
 ---
 
-## Key Features
+## Quick Start Guide (Step-by-Step)
 
-- **ML Crop Recommendation Engine**: Uses a real Scikit-learn `RandomForestClassifier` trained on `Crop_recommendation.csv` (no dummy predictions), returning the top 3 crops with confidence scores.
-- **Strict Separation of ML vs Guidance**: Clearly labels model outputs as **ML Prediction** and separates them from **General Agricultural Guidance**, avoiding invented chemical dosages or yield guarantees and advising consultation with a local agriculture officer.
-- **Interactive Dashboard & Chart.js**: Live soil nutrient progress bars, input parameter bar chart, top 3 crop probability doughnut chart, and an explicitly badged **Illustrative values only** sample preview (`Rice`, `180 mm`, `26°C`, `pH 6.5`, `N 70%`, `P 55%`, `K 80%`).
-- **Downloadable PDF Reports**: Generates structured multi-section A4 PDF summaries via `ReportLab` (`POST /api/reports/pdf` and `GET /api/reports/pdf/<id>`).
-- **Live Weather Forecast**: Reads `WEATHER_API_KEY` from `.env` for OpenWeatherMap and automatically falls back to live Open-Meteo forecasts when the key is unset.
-- **English & Kannada Language Toggle**: Dedicated translation dictionaries ([en.json](frontend/translations/en.json), [kn.json](frontend/translations/kn.json)) covering `143` UI keys and all `22` crop names, persisted locally and synced to user profiles.
-- **Authentication & Role-Based Admin Analytics**: Hashed passwords (`Werkzeug`), JWT bearer tokens (`PyJWT`), per-user recommendation history isolation, and an admin-only analytics dashboard (`/admin.html`).
+### Prerequisites
+- **Python 3.10+** (tested with Python `3.12`)
+- **MySQL 8.x** running locally (or any accessible MySQL server)
 
----
-
-## Machine Learning Model & Verified Metrics
-
-- **Dataset**: Kaggle Crop Recommendation Dataset (`data/Crop_recommendation.csv`) — `2,200` records, `22` balanced classes (`100` samples per crop), `8` columns (`N`, `P`, `K`, `temperature`, `humidity`, `ph`, `rainfall`, `label`).
-- **Preprocessing**: Numeric coercion, label normalization, median imputation (`SimpleImputer(strategy="median")`), and stratified 80/20 train/test split (`1,760` train / `440` test rows, `random_state=42`).
-- **Classifier**: `RandomForestClassifier(n_estimators=200, random_state=42)` persisted via `joblib`.
-
-| Metric | Verified Score |
-| :--- | :---: |
-| **Accuracy** | `0.9955` (`99.55%`) |
-| **Precision (Weighted)** | `0.9957` (`99.57%`) |
-| **Recall (Weighted)** | `0.9955` (`99.55%`) |
-| **F1-Score (Weighted)** | `0.9955` (`99.55%`) |
-| **Precision / Recall / F1 (Macro)** | `0.9957` / `0.9955` / `0.9955` |
-
----
-
-## Input Validation & Supported Crops
-
-All API and UI inputs are validated against realistic agricultural ranges:
-
-| Parameter | Unit | Allowed Range |
-| :--- | :---: | :---: |
-| Nitrogen (`N`) | `kg/ha` | `0` to `200` |
-| Phosphorus (`P`) | `kg/ha` | `0` to `200` |
-| Potassium (`K`) | `kg/ha` | `0` to `250` |
-| Temperature | `°C` | `0` to `55` |
-| Relative Humidity | `%` | `5` to `100` |
-| Soil pH | `pH` | `3.0` to `10.0` |
-| Rainfall | `mm` | `0` to `500` |
-
-**22 Supported Crops**:
-`apple`, `banana`, `blackgram`, `chickpea`, `coconut`, `coffee`, `cotton`, `grapes`, `jute`, `kidneybeans`, `lentil`, `maize`, `mango`, `mothbeans`, `mungbean`, `muskmelon`, `orange`, `papaya`, `pigeonpeas`, `pomegranate`, `rice`, `watermelon`.
-
----
-
-## Database Schema (MySQL)
-
-Defined in [database/schema.sql](database/schema.sql) and accessed exclusively via parameterized queries (`%s`) and `MySQLConnectionPool` in [database/db.py](database/db.py):
-
-- **`users`**: `id`, `full_name`, `email` (unique), `password_hash`, `role` (`'farmer'` | `'admin'`), `location`, `preferred_language`, `created_at`
-- **`recommendations`**: `id`, `user_id` (foreign key `fk_recommendations_user` -> `users.id` `ON DELETE CASCADE`), `n`, `p`, `k`, `temperature`, `humidity`, `ph`, `rainfall`, `predicted_crop`, `confidence`, `top_predictions_json`, `created_at`
-- **`contact_messages`**: `id`, `name`, `email`, `subject`, `message`, `created_at`
-
----
-
-## Tech Stack
-
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript, Chart.js 4 (`UMD` CDN)
-- **Backend**: Python 3.12, Flask 3.1, Flask-CORS, PyJWT, Werkzeug, python-dotenv, Requests, ReportLab
-- **Machine Learning**: Scikit-learn, pandas, numpy, joblib
-- **Database**: MySQL 8.4 (`mysql-connector-python` connection pooling)
-- **Testing**: `pytest`
-
----
-
-## Project Folder Structure
-
-```text
-smart-crop-advisor/
-├── README.md
-├── requirements.txt
-├── pytest.ini
-├── .env.example
-├── .gitignore
-├── docs/
-│   └── screenshots/
-│       ├── 01-home-desktop.png
-│       ├── 02-dashboard-prediction.png
-│       ├── 03-dashboard-charts-guidance.png
-│       ├── 04-dashboard-weather.png
-│       ├── 05-dashboard-kannada.png
-│       ├── 06-crop-directory.png
-│       ├── 07-history.png
-│       ├── 08-admin-dashboard.png
-│       ├── 09-contact-support.png
-│       └── 10-mobile-responsive.png
-├── data/
-│   └── Crop_recommendation.csv
-├── ml/
-│   ├── __init__.py
-│   ├── download_dataset.py
-│   ├── train_model.py
-│   ├── predict.py
-│   └── artifacts/
-│       ├── crop_model.joblib
-│       ├── label_encoder.joblib
-│       ├── feature_stats.json
-│       └── metrics.json
-├── database/
-│   ├── __init__.py
-│   ├── schema.sql
-│   ├── db.py
-│   └── init_db.py
-├── backend/
-│   ├── __init__.py
-│   ├── app.py
-│   ├── config.py
-│   ├── auth_utils.py
-│   ├── validators.py
-│   ├── crop_knowledge.py
-│   ├── pdf_generator.py
-│   └── routes/
-│       ├── __init__.py
-│       ├── auth.py
-│       ├── recommend.py
-│       ├── crops.py
-│       ├── weather.py
-│       ├── reports.py
-│       ├── admin.py
-│       └── contact.py
-├── frontend/
-│   ├── index.html
-│   ├── login.html
-│   ├── dashboard.html
-│   ├── recommend.html
-│   ├── history.html
-│   ├── admin.html
-│   ├── about.html
-│   ├── contact.html
-│   ├── css/
-│   │   └── styles.css
-│   ├── translations/
-│   │   ├── en.json
-│   │   └── kn.json
-│   └── js/
-│       ├── config.js
-│       ├── i18n.js
-│       ├── api.js
-│       ├── nav.js
-│       ├── auth.js
-│       ├── home.js
-│       ├── dashboard.js
-│       ├── recommend.js
-│       ├── history.js
-│       ├── admin.js
-│       └── contact.js
-└── tests/
-    ├── __init__.py
-    ├── test_ml.py
-    ├── test_validation.py
-    └── test_api.py
-```
-
----
-
-## Setup & Installation Guide
-
-### 1. Clone the Repository & Create Virtual Environment
+### Step 1: Download the Project & Install Packages
 ```powershell
 git clone https://github.com/anupnaik3025/Smart-Corp-Recommendation.git
 cd Smart-Corp-Recommendation
@@ -288,84 +100,57 @@ python -m venv venv
 .\venv\Scripts\pip.exe install -r requirements.txt
 ```
 
-### 2. Configure Environment Variables (`.env`)
-Copy `.env.example` to `.env` and update values for your environment:
+### Step 2: Set Up Your `.env` File
+Copy the example settings file to `.env` and enter your MySQL password and secret keys:
 ```powershell
 Copy-Item .env.example .env
 ```
 
-| Variable | Description | Example / Default |
-| :--- | :--- | :--- |
-| `PORT` | Flask server port | `5000` |
-| `SECRET_KEY` / `JWT_SECRET_KEY` | Signing secrets for Flask & JWT | Random strong secret strings |
-| `CORS_ORIGINS` | Allowed frontend origins | `http://127.0.0.1:8000,http://localhost:8000` |
-| `DB_HOST` / `DB_PORT` | MySQL host and port | `127.0.0.1` / `3306` |
-| `DB_USER` / `DB_PASSWORD` | MySQL credentials | `root` / your password |
-| `DB_NAME` / `DB_POOL_SIZE` | Database name & pool size | `smart_crop_advisor` / `5` |
-| `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Optional admin user created by `init_db` | Set securely in `.env` |
-| `WEATHER_API_KEY` | Optional OpenWeatherMap API key | Leave blank for Open-Meteo fallback |
+Key settings inside `.env`:
+- `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`: Your MySQL connection details (default database: `smart_crop_advisor`).
+- `SECRET_KEY` and `JWT_SECRET_KEY`: Random secret strings used to sign login tokens.
+- `WEATHER_API_KEY` *(optional)*: Add a free OpenWeatherMap API key, or leave it blank to automatically use Open-Meteo's free live weather service.
+- `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` *(optional)*: Creates an administrator account when initializing the database.
 
-### 3. Download Dataset & Retrain Model (Optional — Artifacts Included)
+### Step 3: Set Up the MySQL Database
+Make sure your MySQL server is running, then run:
+```powershell
+.\venv\Scripts\python.exe -m database.init_db
+```
+This creates the `smart_crop_advisor` database along with three tables:
+- `users` (farmer & admin accounts with hashed passwords)
+- `recommendations` (soil inputs, predicted crop, confidence, timestamp, linked to `users.id`)
+- `contact_messages` (submitted support inquiries)
+
+### Step 4: (Optional) Retrain the ML Model
+Pre-trained `.joblib` model files are already included in `ml/artifacts/`. If you want to download the dataset and retrain from scratch:
 ```powershell
 .\venv\Scripts\python.exe ml\download_dataset.py
 .\venv\Scripts\python.exe ml\train_model.py
 ```
 
-### 4. Initialize MySQL Database
-Start your MySQL server on `DB_HOST:DB_PORT`, then run:
-```powershell
-.\venv\Scripts\python.exe -m database.init_db
-```
-Or run [database/schema.sql](database/schema.sql) manually in MySQL CLI:
-```sql
-SOURCE database/schema.sql;
-```
+### Step 5: Run the App
+Open **two terminals** inside the project folder:
 
----
-
-## Running the Application
-
-### 1. Start the Flask Backend (`http://127.0.0.1:5000`)
+**Terminal 1 — Start the Backend API (`http://127.0.0.1:5000`):**
 ```powershell
 .\venv\Scripts\python.exe -m backend.app
 ```
-Health check: `http://127.0.0.1:5000/api/health`
 
-### 2. Start the Frontend Static Server (`http://127.0.0.1:8000`)
-In a second terminal:
+**Terminal 2 — Start the Frontend (`http://127.0.0.1:8000`):**
 ```powershell
 .\venv\Scripts\python.exe -m http.server 8000 --bind 127.0.0.1 --directory frontend
 ```
-Open **`http://127.0.0.1:8000/index.html`** in your browser.
+
+Now open **`http://127.0.0.1:8000/index.html`** in your web browser!
 
 ---
 
-## REST API Reference
+## Sample Values You Can Test
 
-| Method & Path | Auth | Purpose |
-| :--- | :---: | :--- |
-| `GET /api/health` | Public | Verify Flask app, ML model load status, and MySQL connectivity |
-| `POST /api/auth/register` | Public | Register a farmer account (`role=farmer`, hashed password) |
-| `POST /api/auth/login` | Public | Authenticate user and issue JWT bearer token |
-| `GET /api/auth/me` | JWT | Fetch authenticated user profile |
-| `PATCH /api/auth/language` | JWT | Save preferred language (`en` or `kn`) |
-| `POST /api/predict` | JWT | Validate inputs, run ML prediction, save to MySQL, return top 3 crops + guidance |
-| `GET /api/history` | JWT | List authenticated user's saved recommendations (`limit`, `offset`) |
-| `GET /api/history/<id>` | JWT | Fetch single saved recommendation + guidance (owner or admin) |
-| `DELETE /api/history/<id>` | JWT | Delete a saved recommendation owned by the user |
-| `GET /api/model-metrics` | Public | Return Random Forest test accuracy, precision, recall, F1, and stats |
-| `GET /api/crops` / `GET /api/crops/<crop>` | Public | Return profiles and dataset ranges for all 22 crops |
-| `GET /api/weather?city=<name>` | Public | Fetch live weather forecast (OpenWeatherMap via `.env` or Open-Meteo) |
-| `POST /api/reports/pdf` | JWT | Generate downloadable ReportLab PDF from posted soil/climate values |
-| `GET /api/reports/pdf/<id>` | JWT | Download ReportLab PDF for a saved MySQL recommendation |
-| `GET /api/admin/stats` | Admin JWT | Total users, total recommendations, top crops, and recent activity |
-| `POST /api/contact` | Public | Validate and store farmer support inquiry in MySQL |
+Try entering these realistic soil & climate numbers on the **Dashboard** to see the ML model in action:
 
----
-
-## Sample Test Inputs
-
-| Target Crop | N (kg/ha) | P (kg/ha) | K (kg/ha) | Temperature (°C) | Humidity (%) | pH | Rainfall (mm) |
+| Crop to Test | N | P | K | Temperature (°C) | Humidity (%) | pH | Rainfall (mm) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Rice** | `90` | `42` | `43` | `20.9` | `82.0` | `6.5` | `202.9` |
 | **Maize** | `78` | `48` | `20` | `22.5` | `65.0` | `6.2` | `85.0` |
@@ -374,20 +159,100 @@ Open **`http://127.0.0.1:8000/index.html`** in your browser.
 | **Coffee** | `105` | `28` | `30` | `25.5` | `58.0` | `6.8` | `160.0` |
 | **Watermelon** | `100` | `18` | `50` | `25.5` | `85.0` | `6.5` | `50.0` |
 
-*Note: The Home and Dashboard sample preview card (`Rice`, Rainfall `180 mm`, Temperature `26°C`, pH `6.5`, N `70%`, P `55%`, K `80%`) is explicitly badged **Illustrative values only**.*
+---
+
+## Project Structure & Technical Details
+
+<details>
+<summary><strong>Click to expand Folder Structure</strong></summary>
+
+```text
+smart-crop-advisor/
+├── README.md                    Project guide & visual walkthrough
+├── requirements.txt             Python dependencies
+├── pytest.ini                   Pytest configuration
+├── .env.example                 Environment variable template
+├── docs/screenshots/            Verified UI screenshots
+├── data/
+│   └── Crop_recommendation.csv  Kaggle Crop Recommendation Dataset (2,200 rows)
+├── ml/
+│   ├── download_dataset.py      Dataset downloader
+│   ├── train_model.py           Preprocessing, missing-value imputation & Random Forest training
+│   ├── predict.py               Top-3 prediction helper using saved joblib artifacts
+│   └── artifacts/               Saved crop_model.joblib, label_encoder.joblib, metrics.json
+├── database/
+│   ├── schema.sql               MySQL tables & foreign keys
+│   ├── db.py                    MySQL connection pool & parameterized SQL queries
+│   └── init_db.py               Database & optional admin initializer
+├── backend/
+│   ├── app.py                   Flask application factory, CORS & error handlers
+│   ├── config.py                Environment variable loader
+│   ├── auth_utils.py            Password hashing & JWT authentication decorators
+│   ├── validators.py            Input range & format validation
+│   ├── crop_knowledge.py        22-crop advisory info & non-dosage nutrient observations
+│   ├── pdf_generator.py         ReportLab PDF export builder
+│   └── routes/                  Blueprints (auth, recommend, crops, weather, reports, admin, contact)
+├── frontend/
+│   ├── *.html                   Home, Login/Register, Dashboard, Crop Directory, History, Admin, About, Contact
+│   ├── css/styles.css           Responsive green/white/earthy stylesheet
+│   ├── translations/            en.json & kn.json (143 UI keys + 22 crop names)
+│   └── js/                      Modular frontend scripts (api, auth, i18n, nav, charts, page logic)
+└── tests/
+    ├── test_ml.py               ML dataset, training imputation & predict() tests
+    ├── test_validation.py       Input validation, crop knowledge, PDF & blueprint tests
+    └── test_api.py              End-to-end Flask + MySQL CRUD, auth & admin tests
+```
+
+</details>
+
+<details>
+<summary><strong>Click to expand ML Model Metrics & Architecture</strong></summary>
+
+- **Training Split**: Stratified 80% train (`1,760` rows) / 20% test (`440` rows)
+- **Pipeline**: `SimpleImputer(strategy="median")` -> `RandomForestClassifier(n_estimators=200, random_state=42)`
+- **Test Accuracy**: `0.9955` (`99.55%`)
+- **Weighted Precision / Recall / F1-Score**: `0.9957` / `0.9955` / `0.9955`
+- **Macro Precision / Recall / F1-Score**: `0.9957` / `0.9955` / `0.9955`
+
+**Data Flow**:
+`Browser UI (HTML/JS)` -> `Flask REST API (/api/predict)` -> `Input Validator` -> `Random Forest ML Model (predict_proba Top 3)` -> `MySQL History Save` -> `JSON Response (Prediction + Crop Profile + Non-Dosage Guidance)` -> `Dashboard Charts & PDF Report`
+
+</details>
+
+<details>
+<summary><strong>Click to expand REST API Endpoints</strong></summary>
+
+| Endpoint | Method | Access | Description |
+| :--- | :---: | :---: | :--- |
+| `/api/health` | `GET` | Public | Checks Flask, ML artifacts, and MySQL connection |
+| `/api/auth/register` | `POST` | Public | Creates a new farmer account (`role=farmer`) |
+| `/api/auth/login` | `POST` | Public | Logs in and returns a JWT token |
+| `/api/auth/me` | `GET` | JWT | Returns current logged-in user info |
+| `/api/auth/language` | `PATCH` | JWT | Saves preferred UI language (`en` or `kn`) |
+| `/api/predict` | `POST` | JWT | Runs ML prediction, saves to MySQL, returns top 3 crops + advice |
+| `/api/history` | `GET` | JWT | Lists the logged-in user's saved predictions |
+| `/api/history/<id>` | `GET` / `DELETE` | JWT | Views details or deletes a user-owned prediction |
+| `/api/model-metrics` | `GET` | Public | Returns Random Forest evaluation metrics |
+| `/api/crops` & `/api/crops/<name>` | `GET` | Public | Returns crop profiles and dataset ranges |
+| `/api/weather?city=<name>` | `GET` | Public | Live forecast via OpenWeatherMap (`.env`) or Open-Meteo |
+| `/api/reports/pdf` & `/api/reports/pdf/<id>` | `POST` / `GET` | JWT | Generates downloadable PDF recommendation report |
+| `/api/admin/stats` | `GET` | Admin JWT | User count, total predictions, top crops, recent activity |
+| `/api/contact` | `POST` | Public | Saves farmer support inquiries to MySQL |
+
+</details>
 
 ---
 
-## Automated Testing
+## Running Automated Tests
 
-Run the full suite (ML pipeline, input validation, PDF generation, Flask blueprints, and live MySQL CRUD/auth integration):
+To verify the ML model, input validators, PDF generation, Flask APIs, and MySQL operations:
 ```powershell
 .\venv\Scripts\python.exe -m pytest -v
 ```
-Verified output: `9 passed` across [tests/test_ml.py](tests/test_ml.py), [tests/test_validation.py](tests/test_validation.py), and [tests/test_api.py](tests/test_api.py).
+All `9` tests across [tests/test_ml.py](tests/test_ml.py), [tests/test_validation.py](tests/test_validation.py), and [tests/test_api.py](tests/test_api.py) pass.
 
 ---
 
-## Agricultural & ML Disclaimer
+## Important Agricultural Disclaimer
 
-All crop recommendations are **Machine Learning predictions** derived from historical patterns in the Kaggle Crop Recommendation Dataset and **do not guarantee crop yield or farm profit**. General soil and fertilizer observations intentionally contain **no exact chemical dosages**. Always validate soil conditions through a certified soil testing laboratory and consult a **local agriculture officer** or **Krishi Vigyan Kendra (KVK)** before making planting or input decisions.
+> All crop recommendations in this application are **Machine Learning predictions** based on historical dataset patterns and **do not guarantee crop yield or farm income**. General soil and fertilizer tips do **not** provide fixed chemical dosages. Always confirm soil nutrient levels at a certified soil testing laboratory and consult your **local agriculture officer** or **Krishi Vigyan Kendra (KVK)** before planting or applying fertilizers.
