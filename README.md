@@ -31,7 +31,7 @@
 ## Project Pictures (Visual Walkthrough)
 
 ### Home Page & Sample Preview
-A clean welcome page explaining how the system works, along with an **Illustrative Sample** preview card (`Rice`, `180 mm` rainfall, `26°C`, `pH 6.5`) and live ML accuracy metrics.
+A clean welcome page explaining how the system works, along with an **Illustrative Sample** preview card (`Rice`, `180 mm` rainfall, `26°C`, `pH 6.5`) and live ML accuracy metrices.
 
 ![Home Page Desktop](docs/screenshots/01-home-desktop.png)
 
