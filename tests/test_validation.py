@@ -148,3 +148,58 @@ def test_flask_blueprints_and_unauthenticated_json_errors():
     not_found = client.get("/api/nonexistent-route")
     assert not_found.status_code == 404
     assert "error" in not_found.get_json()
+
+def test_prediction_validation_rejects_missing_fields():
+    cleaned, errors = validate_prediction_inputs({
+        "N": 90,
+        "P": 42,
+        "K": 43,
+        "temperature": 26,
+        "humidity": 80,
+        "ph": 6.5,
+    })
+    assert cleaned is None
+    assert "rainfall" in errors
+
+
+def test_prediction_validation_rejects_empty_values():
+    cleaned, errors = validate_prediction_inputs({
+        "N": "",
+        "P": 42,
+        "K": 43,
+        "temperature": 26,
+        "humidity": 80,
+        "ph": 6.5,
+        "rainfall": 180,
+    })
+    assert cleaned is None
+    assert "N" in errors
+
+
+def test_registration_rejects_invalid_language():
+    cleaned, errors = validate_registration({
+        "full_name": "Ananya Rao",
+        "email": "ananya@example.com",
+        "password": "password123",
+        "preferred_language": "fr",
+    })
+    assert cleaned is None
+    assert "preferred_language" in errors
+
+
+def test_login_rejects_missing_password():
+    cleaned, errors = validate_login({
+        "email": "ananya@example.com",
+    })
+    assert cleaned is None
+    assert "password" in errors
+
+
+def test_contact_rejects_missing_message():
+    cleaned, errors = validate_contact({
+        "name": "Ravi Kumar",
+        "email": "ravi@example.com",
+        "subject": "Soil testing",
+    })
+    assert cleaned is None
+    assert "message" in errors
