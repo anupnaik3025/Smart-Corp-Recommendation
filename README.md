@@ -1,4 +1,4 @@
-# Smart Crop Advisor (`Smart Crop Recommendation System`)
+# smart Crop Advisor (`Smart Crop Recommendation System`)
 
 > **Helping farmers and agricultural learners choose suitable crops using soil nutrients, weather data, and Machine Learning.**
 
