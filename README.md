@@ -10,6 +10,7 @@
 
 | Feature | Summary |
 | :--- | :--- |
+|      |
 | **Main Goal** | Recommend the best-fitting crops for given soil and weather conditions |
 | **Machine Learning Model** | Random Forest Classifier (`99.55%` test accuracy across `22` crops) |
 | **Supported Languages** | English (`EN`) and Kannada (`ಕನ್ನಡ`) |
